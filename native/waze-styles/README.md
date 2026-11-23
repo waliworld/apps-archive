@@ -9,6 +9,9 @@ you choose.
 It is a separate tool. It changes neither MGU Styles nor waze-on-cluster,
 and either one works as before without it.
 
+What it reads from MGU Styles, and what it promises in return, is agreed
+with MGU Styles in [docs/MGU-STYLES-CONTRACT.md](../../docs/MGU-STYLES-CONTRACT.md).
+
 ## The problem it fixes
 
 waze-on-cluster always draws the map at 1088x480 in the cluster's map slot
