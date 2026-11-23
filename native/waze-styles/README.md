@@ -121,9 +121,9 @@ does:
 
 Everything below was run on a PC (see Testing), not in a car:
 
-- **The app folder.** Where the Store puts MGU Styles' app folder. It is
-  looked for under `/var/opt`, `/var/data`, `/opt`, `/data` and
-  `/mnt/data`. If `status` says `MGU Styles not found`, run `find`, then
+- **The app folder.** Where the Store puts MGU Styles' app folder. The
+  Store's docs say `/var/opt/public/oap/oap_<uid>/`, which is looked through
+  first, then `/var/opt`, `/var/data`, `/opt`, `/data` and `/mnt/data`. If `status` says `MGU Styles not found`, run `find`, then
   set `mgu_styles_dir`.
 - **Read access.** Whether the service's user (`hmi_5000`, group
   `tm_oap_app`) can read MGU Styles' `data/settings.json` and modules. If
@@ -132,6 +132,10 @@ Everything below was run on a PC (see Testing), not in a car:
 - **Looks.** How the KOMBI's scaling looks, and its cost. The map is
   scaled down in every default opening, from at most 1088×480, which is no
   more upload than now.
+- **Car on.** MGU Styles counts as on the cluster after its atlas is seen
+  in two status replies in a row (1 to 2 s), so the map is never shown
+  before the style is drawn over it (MGU Styles 0.10.2 shows its layers
+  0.2 to 0.3 s after its atlas).
 - **Car off.** When MGU Styles leaves the cluster, the host ends within
   about 2 s. Until then the map may show at its hosted rect for up to two
   status polls.

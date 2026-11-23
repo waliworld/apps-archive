@@ -35,7 +35,7 @@ var DEFAULTS = {
     centres: ['waze', 'map'],
     styles_app: 'wali_mgu_styles',
     mgu_styles_dir: '',
-    search_roots: ['/var/opt', '/var/data', '/opt', '/data', '/mnt/data'],
+    search_roots: ['/var/opt/public/oap', '/var/opt', '/var/data', '/opt', '/data', '/mnt/data'],
     poll_ms: 1000,
     socket: '/dev/shm/cluster-render/render.sock',
     client: '/var/opt/cluster-render/current/cluster_render_client.js',

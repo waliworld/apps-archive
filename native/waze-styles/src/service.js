@@ -46,6 +46,9 @@ var TARGET = 'map';
 var CLEAR_FS = '#version 100\nprecision mediump float;\nvarying vec2 v_uv;\nvoid main() { gl_FragColor = vec4(0.0); }\n';
 var ANCHOR = 16;                 /* the invisible layer's size, px, in the middle of the rect */
 var GONE_AFTER = 2;              /* status replies without MGU Styles' layers before it counts as gone */
+/* status replies with them before it counts as up: from MGU Styles 0.10.2 its atlas comes 0.2-0.3 s
+   before its layers are shown, and a map hosted in that time would show with no style over it */
+var UP_AFTER = 2;
 var WAZE_STALE_MS = 10000;
 
 function sameRect(a, b) { return !!a && !!b && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h; }
@@ -115,7 +118,7 @@ function wazeOf(text, ageMs) {
 function create(deps) {
     var cr = deps.cr, log = deps.log, now = deps.now || Date.now;
     var connected = false;
-    var up = false, missed = GONE_AFTER, statusAt = 0;
+    var up = false, missed = GONE_AFTER, seen = 0, statusAt = 0;
     var mgu = { info: null, problem: 'not read yet' };
     var anchor = 0, anchorRect = null;
     var hosted = null;                /* the plan whose host was sent */
@@ -206,7 +209,7 @@ function create(deps) {
         try {
             if (connected) cr.status();
             /* no answer for a while: MGU Styles' state is not known, so it is not taken as up */
-            if (now() - statusAt > 5000 && up) { up = false; missed = GONE_AFTER; }
+            if (now() - statusAt > 5000 && up) { up = false; missed = GONE_AFTER; seen = 0; }
             deps.mgu.read(now(), function (r) { mgu = r; if (!stopped) step(); });
         } catch (e) { log.warn('poll: ' + (e && e.stack || e)); }
     }
@@ -224,7 +227,7 @@ function create(deps) {
     }));
     cr.on('disconnected', guard('disconnected', function () {
         connected = false;
-        up = false; missed = GONE_AFTER;
+        up = false; missed = GONE_AFTER; seen = 0;
         /* the client sends the layer and the host again once it is back; what the service held went with it */
         hosting = { state: 'none', reason: '' };
         report();
@@ -233,8 +236,13 @@ function create(deps) {
         statusAt = now();
         var p = StatusText.parse(text);
         var cfg = deps.config();
-        if (StatusText.appOn(p, cfg.styles_app, INTO)) { if (!up) log.info('MGU Styles is on the cluster'); up = true; missed = 0; }
-        else if (++missed >= GONE_AFTER && up) { up = false; log.info('MGU Styles is off the cluster'); }
+        if (StatusText.appOn(p, cfg.styles_app, INTO)) {
+            missed = 0;
+            if (++seen >= UP_AFTER && !up) { up = true; log.info('MGU Styles is on the cluster'); }
+        } else {
+            seen = 0;
+            if (++missed >= GONE_AFTER && up) { up = false; log.info('MGU Styles is off the cluster'); }
+        }
         step();
     }));
     cr.on('hosting', guard('hosting', function (target, ev) {
