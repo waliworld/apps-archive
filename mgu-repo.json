@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "waze-styles",
+      "kind": "tool",
+      "path": "native/waze-styles"
+    }
+  ]
+}
