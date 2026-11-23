@@ -53,10 +53,13 @@ preview with a synthetic map put in, not a photo of a car.*
 
 1. Install *Maps on cluster* as below, and MGU Styles from its own Store
    source.
-2. Install **Maps on cluster for MGU Styles** (`waze-styles`) from this
-   repository's Store source, once it is published there. There's nothing
-   to press after that: in an MGU Styles style whose centre is set to the
-   phone map, the map fills the opening.
+2. In the Store, add the source `waliworld/idrive-apps-ms2` on the branch
+   **main**, and install **Maps on cluster for MGU Styles**
+   (`waze-styles`) from it. The source lists only this tool
+   ([`mgu-repo.json`](mgu-repo.json)). It takes cluster-render and Maps on
+   cluster from upstream's source, so nothing is installed twice. There's
+   nothing to press after that: in an MGU Styles style whose centre is set
+   to the phone map, the map fills the opening.
 3. Optional, over SSH:
 
    ```sh
