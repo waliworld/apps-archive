@@ -2,7 +2,7 @@
 
 Puts the phone's map from [Maps on cluster](../../apps/robertn_waze_cluster)
 (Waze, Apple Maps or Google Maps over CarPlay, Google Maps over Android
-Auto) inside the opening of the [MGU Styles](https://github.com/waliworld/MGU-Styles)
+Auto) inside the opening of the [MGU Styles](https://github.com/waliworld/mgu-styles2)
 cluster style on screen, sized to that opening, or anywhere on the cluster
 you choose.
 
@@ -157,6 +157,10 @@ make test-e2e                               # builds cluster-render's host servi
   - the host ended for the camera, the car off and `mode slot`;
   - `mode custom` over BMW's cluster;
   - the map back in its slot when the service stops.
+
+`mgu_styles_test.js` also runs against the public release:
+`MGU_STYLES_REPO=<mgu-styles2 checkout> node test/mgu_styles_test.js`
+(64 passed against 0.10.1). The end-to-end test needs MGU Styles' source.
 
 The MGU Styles tests need a checkout of its repository at
 `../../../MGU-Styles` or `MGU_STYLES_REPO`; without one they are skipped.
