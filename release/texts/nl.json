@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Kaarten in instrumentpaneel",
     "description": "Toont de CarPlay- of Android Auto-kaart in het instrumentpaneel en, als je dat kiest, op de HUD. Op ondersteunde auto's gaat hij vanzelf aan na de installatie en een herstart van de headunit."
+  },
+  "waze-styles": {
+    "title": "Kaarten in instrumentpaneel + MGU Styles",
+    "description": "Plaatst de telefoonkaart (Kaarten in instrumentpaneel) in de opening van de getoonde MGU Styles-stijl, op maat, of waar u maar wilt. Wijzigt geen van beide apps."
   }
 }

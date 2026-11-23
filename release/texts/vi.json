@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Bản đồ trên bảng đồng hồ",
     "description": "Hiển thị bản đồ CarPlay hoặc Android Auto trên bảng đồng hồ, và trên HUD nếu bạn chọn. Trên xe được hỗ trợ, tự bật sau khi cài đặt và khởi động lại hệ thống."
+  },
+  "waze-styles": {
+    "title": "Bản đồ trên bảng đồng hồ + MGU Styles",
+    "description": "Đặt bản đồ từ điện thoại (Bản đồ trên bảng đồng hồ) vào ô hiển thị của kiểu MGU Styles đang dùng, vừa đúng kích thước, hoặc ở bất kỳ đâu bạn chọn. Không thay đổi ứng dụng nào."
   }
 }

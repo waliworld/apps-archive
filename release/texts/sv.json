@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Kartor i kombiinstrumentet",
     "description": "Visar CarPlay- eller Android Auto-kartan i kombiinstrumentet och, om du vill, på HUD. På bilar som stöds slås den på av sig själv efter installationen och en omstart av huvudenheten."
+  },
+  "waze-styles": {
+    "title": "Kartor i kombiinstrumentet + MGU Styles",
+    "description": "Placerar telefonens karta (Kartor i kombiinstrumentet) i öppningen i den visade MGU Styles-stilen, i dess storlek, eller var du vill. Ändrar ingen av apparna."
   }
 }
