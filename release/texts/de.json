@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Karten im Kombiinstrument",
     "description": "Zeigt die CarPlay- oder Android-Auto-Karte im Kombiinstrument und auf Wunsch im HUD. Bei unterstützten Fahrzeugen schaltet sie sich nach der Installation und einem Neustart der Headunit von selbst ein."
+  },
+  "waze-styles": {
+    "title": "Karten im Kombiinstrument + MGU Styles",
+    "description": "Setzt die Telefonkarte (Karten im Kombiinstrument) passend in die Öffnung des angezeigten MGU-Styles-Stils oder an eine beliebige Stelle. Verändert keine der beiden Apps."
   }
 }

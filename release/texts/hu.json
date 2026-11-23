@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Térkép a műszerfalon",
     "description": "Megjeleníti a CarPlay vagy Android Auto térképet a műszerfalon, és ha kéri, a HUD-on is. Támogatott autókon a telepítés és a fejegység újraindítása után magától bekapcsol."
+  },
+  "waze-styles": {
+    "title": "Térkép a műszerfalon + MGU Styles",
+    "description": "A telefon térképét (Térkép a műszerfalon) a megjelenített MGU Styles stílus nyílásába illeszti, annak méretében, vagy ahová szeretné. Egyik alkalmazást sem módosítja."
   }
 }

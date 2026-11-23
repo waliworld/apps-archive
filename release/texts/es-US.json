@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Mapas en el tablero",
     "description": "Muestra el mapa de CarPlay o Android Auto en el tablero de instrumentos y, si lo eliges, en el HUD. En los autos compatibles se activa solo después de instalarlo y reiniciar la unidad principal."
+  },
+  "waze-styles": {
+    "title": "Mapas en el tablero + MGU Styles",
+    "description": "Coloca el mapa del teléfono (Mapas en el tablero) en la abertura del estilo de MGU Styles en pantalla, a su tamaño, o donde usted elija. No cambia ninguna de las dos apps."
   }
 }

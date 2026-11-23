@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "地圖儀表板顯示",
     "description": "在儀表板上顯示 CarPlay 或 Android Auto 地圖，也可選擇顯示在 HUD 上。在支援的車輛上，安裝並重新啟動主機後自動開啟。"
+  },
+  "waze-styles": {
+    "title": "地圖儀表板顯示 + MGU Styles",
+    "description": "將手機地圖（地圖儀表板顯示）依大小放入目前 MGU Styles 風格的開口中，或放在您選擇的任何位置。兩個應用程式皆不作修改。"
   }
 }

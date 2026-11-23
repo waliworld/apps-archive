@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Hărți pe bord",
     "description": "Afișează harta CarPlay sau Android Auto pe bord și, dacă alegeți, pe HUD. Pe mașinile compatibile pornește singură după instalare și repornirea unității."
+  },
+  "waze-styles": {
+    "title": "Hărți pe bord + MGU Styles",
+    "description": "Așază harta telefonului (Hărți pe bord) în deschiderea stilului MGU Styles afișat, la dimensiunea ei, sau oriunde alegeți. Nu modifică niciuna dintre aplicații."
   }
 }

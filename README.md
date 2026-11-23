@@ -44,6 +44,7 @@ and temperatures, is a separate app.)*
 |---|---|
 | [`native/cluster-render`](native/cluster-render) | the cluster renderer: one service that draws every app's layers on the instrument cluster and the HUD, on iDrive 7 and iDrive 8 |
 | [`native/waze-on-cluster`](native/waze-on-cluster) | the CarPlay map (Waze, Apple Maps or Google Maps), or Android Auto's, on the instrument cluster, drawn through cluster-render |
+| [`native/waze-styles`](native/waze-styles) | places that map in the opening of the [MGU Styles](https://github.com/waliworld/MGU-Styles) style on screen, sized to it, or at a rect of your own; changes neither |
 | [`apps/robertn_waze_cluster`](apps/robertn_waze_cluster) | the iDrive app for it: where the map shows, the patches' status and buttons, Logs |
 | [`release`](release) | builds and publishes the Store catalog |
 | `tools` | `oap_pack.js`, `oap_link.js`: pack the app |
@@ -60,6 +61,7 @@ renderer.
 ```sh
 make -C native/cluster-render test test-x86 target    # host tests; the unit's toolchain and binary (Docker)
 make -C native/waze-on-cluster test test-x86 target
+make -C native/waze-styles test                       # needs an MGU-Styles checkout for its MGU Styles tests
 node apps/robertn_waze_cluster/tools/test_control.js
 node apps/robertn_waze_cluster/tools/test_page.js
 node apps/robertn_waze_cluster/tools/test_i18n.js

@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Zemljevidi na armaturi",
     "description": "Prikaže zemljevid CarPlay ali Android Auto na armaturi in po želji na HUD. Na podprtih avtomobilih se vklopi sam po namestitvi in ponovnem zagonu enote."
+  },
+  "waze-styles": {
+    "title": "Zemljevidi na armaturi + MGU Styles",
+    "description": "Postavi zemljevid s telefona (Zemljevidi na armaturi) v odprtino prikazanega sloga MGU Styles, v njeni velikosti, ali kamor koli želite. Ne spremeni nobene od aplikacij."
   }
 }

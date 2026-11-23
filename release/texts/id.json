@@ -10,5 +10,9 @@
   "robertn_waze_cluster": {
     "title": "Peta di panel instrumen",
     "description": "Menampilkan peta CarPlay atau Android Auto di panel instrumen, dan di HUD jika Anda memilihnya. Pada mobil yang didukung, peta aktif dengan sendirinya setelah dipasang dan head unit dimulai ulang."
+  },
+  "waze-styles": {
+    "title": "Peta di panel instrumen + MGU Styles",
+    "description": "Menempatkan peta ponsel (Peta di panel instrumen) di bukaan gaya MGU Styles yang tampil, sesuai ukurannya, atau di mana pun Anda pilih. Tidak mengubah kedua aplikasi."
   }
 }
