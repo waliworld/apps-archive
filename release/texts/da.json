@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Kort i instrumentpanelet",
     "description": "Viser CarPlay- eller Android Auto-kortet i instrumentpanelet og, hvis du vælger det, på HUD. På understøttede biler slår det sig selv til, når du har installeret det og genstartet hovedenheden."
-  },
-  "waze-styles": {
-    "title": "Kort i instrumentpanelet + MGU Styles",
-    "description": "Placerer telefonens kort (Kort i instrumentpanelet) i åbningen i den viste MGU Styles-stil, i dens størrelse, eller hvor du vil. Ændrer ingen af de to apps."
   }
 }

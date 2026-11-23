@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Mapas no quadrante",
     "description": "Mostra o mapa do CarPlay ou do Android Auto no quadrante e, se quiser, no HUD. Em carros compatíveis, liga-se sozinho depois de o instalar e reiniciar a unidade principal."
-  },
-  "waze-styles": {
-    "title": "Mapas no quadrante + MGU Styles",
-    "description": "Coloca o mapa do telemóvel (Mapas no quadrante) na abertura do estilo MGU Styles apresentado, no tamanho dela, ou onde quiser. Não altera nenhuma das duas apps."
   }
 }

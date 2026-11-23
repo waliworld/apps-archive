@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "地図 メーター表示",
     "description": "CarPlay または Android Auto の地図をメーターに表示します。選べば HUD にも表示します。対応車両では、インストールしてヘッドユニットを再起動すると自動でオンになります。"
-  },
-  "waze-styles": {
-    "title": "地図 メーター表示 + MGU Styles",
-    "description": "スマートフォンの地図（地図 メーター表示）を、表示中の MGU Styles スタイルの開口部にぴったりの大きさで、または好きな位置に表示します。どちらのアプリも変更しません。"
   }
 }

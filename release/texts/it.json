@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Mappe sul quadro",
     "description": "Mostra la mappa di CarPlay o Android Auto sul quadro strumenti e, se vuoi, sull'HUD. Sulle auto supportate si attiva da sola dopo l'installazione e il riavvio del sistema."
-  },
-  "waze-styles": {
-    "title": "Mappe sul quadro + MGU Styles",
-    "description": "Mette la mappa del telefono (Mappe sul quadro) nell'apertura dello stile MGU Styles visualizzato, alla sua misura, o dove preferisci. Non modifica nessuna delle due app."
   }
 }

@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Mapas no painel",
     "description": "Mostra o mapa do CarPlay ou do Android Auto no painel de instrumentos e, se você quiser, no HUD. Em carros compatíveis, liga sozinho depois de instalar e reiniciar a unidade principal."
-  },
-  "waze-styles": {
-    "title": "Mapas no painel + MGU Styles",
-    "description": "Coloca o mapa do celular (Mapas no painel) na abertura do estilo MGU Styles exibido, no tamanho dela, ou onde você quiser. Não altera nenhum dos dois apps."
   }
 }
