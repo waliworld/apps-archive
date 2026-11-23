@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Mapy na zegarach",
     "description": "Wyświetla mapę CarPlay lub Android Auto na zegarach, a jeśli wybierzesz, także na HUD. W obsługiwanych autach włącza się sama po instalacji i ponownym uruchomieniu jednostki głównej."
-  },
-  "waze-styles": {
-    "title": "Mapy na zegarach + MGU Styles",
-    "description": "Umieszcza mapę z telefonu (Mapy na zegarach) w okienku wyświetlanego stylu MGU Styles, w jego rozmiarze, lub tam, gdzie chcesz. Nie zmienia żadnej z aplikacji."
   }
 }

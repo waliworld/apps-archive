@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Mapas en el cuadro",
     "description": "Muestra el mapa de CarPlay o Android Auto en el cuadro de instrumentos y, si lo eliges, en el HUD. En los coches compatibles se activa solo tras instalarlo y reiniciar la unidad principal."
-  },
-  "waze-styles": {
-    "title": "Mapas en el cuadro + MGU Styles",
-    "description": "Coloca el mapa del teléfono (Mapas en el cuadro) en la abertura del estilo de MGU Styles en pantalla, a su tamaño, o donde elijas. No modifica ninguna de las dos apps."
   }
 }

@@ -10,9 +10,5 @@
   "robertn_waze_cluster": {
     "title": "Cartes au combiné",
     "description": "Affiche la carte CarPlay ou Android Auto sur le combiné d'instruments et, si vous le souhaitez, sur le HUD. Sur les véhicules pris en charge, elle s'active d'elle-même après l'installation et un redémarrage du système."
-  },
-  "waze-styles": {
-    "title": "Cartes au combiné + MGU Styles",
-    "description": "Place la carte du téléphone (Cartes au combiné) dans l'ouverture du style MGU Styles affiché, à sa taille, ou à l'endroit de votre choix. Ne modifie aucune des deux applis."
   }
 }
