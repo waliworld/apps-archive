@@ -3,7 +3,7 @@
 **This is a fork of
 [robertnisipeanu/idrive-apps](https://github.com/robertnisipeanu/idrive-apps)
 that makes the phone's map on the cluster work with
-[MGU Styles](https://github.com/waliworld/MGU-Styles).**
+[MGU Styles](https://github.com/waliworld/mgu-styles2).**
 
 MGU Styles replaces the BMW iDrive 7 instrument cluster with custom styles:
 Toro, M Sport, M Sport Plus and M Track Mode. Each style leaves an opening
@@ -46,13 +46,13 @@ preview with a synthetic map put in, not a photo of a car.*
 | | |
 |---|---|
 | waze-styles | 0.1.0, **not yet run on a car**. Tested end to end on a PC against cluster-render's own service and MGU Styles' own service ([what is tested](native/waze-styles/README.md#testing), [what to check first in a car](native/waze-styles/README.md#not-yet-tried-on-a-car)) |
-| Needs | cluster-render 0.8.2 or later, waze-on-cluster 0.14.5 or later (*Maps on cluster*), MGU Styles 0.10.1 or later |
+| Needs | cluster-render 0.8.2 or later, waze-on-cluster 0.14.5 or later (*Maps on cluster*), MGU Styles 0.10.1 or later ([mgu-styles2](https://github.com/waliworld/mgu-styles2), the public release; checked against it) |
 | Everything else here | as upstream. To keep a change small to merge back, the rest of this fork stays as upstream has it, and upstream's changes are merged in |
 
 ### Install and set up
 
-1. Install *Maps on cluster* as below, and MGU Styles from its own Store
-   source.
+1. Install *Maps on cluster* as below, and MGU Styles from its public
+   Store source, [`waliworld/mgu-styles2`](https://github.com/waliworld/mgu-styles2).
 2. In the Store, add the source `waliworld/idrive-apps-ms2` on the branch
    **main**, and install **Maps on cluster for MGU Styles**
    (`waze-styles`) from it. The source lists only this tool
@@ -117,7 +117,7 @@ and temperatures, is a separate app.)*
 |---|---|
 | [`native/cluster-render`](native/cluster-render) | the cluster renderer: one service that draws every app's layers on the instrument cluster and the HUD, on iDrive 7 and iDrive 8 |
 | [`native/waze-on-cluster`](native/waze-on-cluster) | the CarPlay map (Waze, Apple Maps or Google Maps), or Android Auto's, on the instrument cluster, drawn through cluster-render |
-| [`native/waze-styles`](native/waze-styles) | places that map in the opening of the [MGU Styles](https://github.com/waliworld/MGU-Styles) style on screen, sized to it, or at a rect of your own; changes neither |
+| [`native/waze-styles`](native/waze-styles) | places that map in the opening of the [MGU Styles](https://github.com/waliworld/mgu-styles2) style on screen, sized to it, or at a rect of your own; changes neither |
 | [`apps/robertn_waze_cluster`](apps/robertn_waze_cluster) | the iDrive app for it: where the map shows, the patches' status and buttons, Logs |
 | [`release`](release) | builds and publishes the Store catalog |
 | `tools` | `oap_pack.js`, `oap_link.js`: pack the app |

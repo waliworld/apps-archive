@@ -7,9 +7,20 @@ Two repositories, two owners, one picture on the cluster:
 | **MGU Styles** | [waliworld/MGU-Styles](https://github.com/waliworld/MGU-Styles) | the cluster styles on the panel, their opening for a picture, the app's settings |
 | **waze-styles** | this repository, [`native/waze-styles`](../native/waze-styles) | where the phone's map is placed: in the style's opening, or a rect the owner chooses |
 
+MGU Styles comes in two repositories with the same app (`mgustyles_toro`):
+[waliworld/mgu-styles2](https://github.com/waliworld/mgu-styles2) is **the
+public release** people install from the Store: minified, no source.
+MGU-Styles is the private source it is built from. Everything below holds
+for both, and **mgu-styles2 is the one this contract is kept for**. Its
+installed files have the same names and exports, and waze-styles' tests
+pass against it (see "Changing this"). Nothing in this contract may need
+MGU Styles' source on the car.
+
 Neither changes the other's code. They work together only through what
-this page lists. MGU Styles keeps a copy of this page
-(`docs/WAZE-STYLES-CONTRACT.md` there). When one side changes anything
+this page lists. MGU Styles keeps a copy of this page as
+`docs/WAZE-STYLES-CONTRACT.md` in both of its repositories, the source and
+mgu-styles2. The public copy holds only this interface, nothing of the
+source. When one side changes anything
 below, it updates both copies in the same change and tells the other
 side first (see "Changing this").
 
@@ -60,9 +71,20 @@ Written against MGU Styles 0.10.1 and waze-styles 0.1.0.
 - A change that keeps the meaning, such as a new style that still sets `window`, `centre`, `id` and `foot`, needs no agreement. Tell the other side so it can add the new style to its table (W6).
 - waze-styles' tests build every MGU Styles style from a checkout and compare each opening with its table (`native/waze-styles/test/mgu_styles_test.js`). Running them after an MGU Styles change shows whether the contract still holds:
   `MGU_STYLES_REPO=<checkout> make -C native/waze-styles test`.
+  Against the public release:
+  `MGU_STYLES_REPO=<mgu-styles2 checkout> node native/waze-styles/test/mgu_styles_test.js`.
+  The end-to-end test needs the source's `src/car/main.js`, so it runs
+  against the source repository only.
+- MGU Styles' release step (building mgu-styles2 from the source) should
+  keep M1 to M6 as they are in the minified files: the app id, the module
+  file names `theme.js`, `atlas.js` and `panel.js`, and their exports
+  `build`, `load` and `profile`/`DEFAULT_PROFILE`. The theme's fields
+  `window`, `settings.centre`, `id` and `foot` must keep their names too,
+  so the minifier must not rename them.
 
 ## Log
 
 | Date | Who | What |
 |---|---|---|
 | 2026-11-23 | waze-styles | Proposed, against MGU Styles 0.10.1 |
+| 2026-11-23 | waze-styles | Checked against the public release mgu-styles2 0.10.1 (b3d8ff6): same id and module names, every opening the table's (64 checks), no layer in class `ambient` (the word there is the outside-temperature readout's name) |
