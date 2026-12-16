@@ -20,6 +20,9 @@ and at any speed.
 3. Also add the HTTPS source (service, engine and protected playback, unchanged):
    `https://raw.githubusercontent.com/waliworld/Beem-Net/main/runtime.json`
 4. Install **Beem-Net DEBUG**.
+5. **Restart the head unit** (hold the volume / power knob about 30 s). The Beem-Net service answers only the app
+   registered when it started, and every install gets a new app user ID: without a restart the app shows "The browser
+   service took too long to answer". Do the same after going back to the normal Beem-Net.
 
 To go back: remove Beem-Net DEBUG and this source, then install Beem-Net from its normal source.
 
