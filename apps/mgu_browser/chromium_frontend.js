@@ -21,7 +21,7 @@ const displayURL=value=>String(value||'').replace(/^https:\/\//,'').split(/[?#]/
 mgu.run({async start(ctx){
     const {ui,log}=ctx,store=new BrowserState(ctx.dataDir,{deferHistory:true}),gate=new Gate();
     const emulator=process.env.MGU_EMULATOR_MODE==='1';
-    // DEBUG BRANCH ONLY (apps-archive beem-net-debug): no park or speed lock - video and the page in any gear, at any
+    // DEBUG BUILD ONLY (apps-archive beem-net-debug): no park or speed lock - video and the page in any gear, at any
     // speed. For building and testing. Never published to the Store catalog; never merge into Beem-Net.
     const DEBUG_NO_PARK_LOCK=true;
     const admin=new DisplayAdmin();
