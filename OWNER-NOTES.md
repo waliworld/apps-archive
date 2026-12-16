@@ -74,11 +74,15 @@ MGU Styles and BeeM-Flash themselves stay closed.
   `beem-net-debug`. It is Beem-Net with `DEBUG_NO_PARK_LOCK = true`, named "Beem-Net DEBUG", and without the release
   workflow, so it can never publish. It must never go into the public Beem-Net: the Store can install any public
   branch, so customers would get video while driving.
-  - Install: remove Beem-Net, add the Store source `waliworld/apps-archive`, **Branch** `beem-net-debug` (the car needs
-    the GitHub login for a private repository), keep the HTTPS source
-    `https://raw.githubusercontent.com/waliworld/Beem-Net/main/runtime.json`, then install **Beem-Net DEBUG** and **restart the head unit** (hold the volume / power knob about 30 s). The
-    Beem-Net service answers only the app user ID it found when it started, and each install gets a new one: without a
-    restart the app says "The browser service took too long to answer". The same applies when going back.
+  - Install (one source, like Beem-Net today): remove Beem-Net, add the Store source `waliworld/apps-archive`,
+    **Releases** (the car needs the GitHub login for a private repository), install **Beem-Net DEBUG**, then
+    **restart the head unit** (hold the volume / power knob about 30 s). The Beem-Net service answers only the app user
+    ID it found when it started, and each install gets a new one: without a restart the app says "The browser service
+    took too long to answer". The same applies when going back.
+  - The branch's workflow (`.github/workflows/debug-catalog.yml`, kept in `debug/` and re-added on every sync) builds
+    the DEBUG app on every push and publishes apps-archive's release `catalog`: the app by GitHub's API address (the
+    Store sends the car's GitHub login only to api.github.com) plus Beem-Net's own service, engine and protected
+    playback from Beem-Net's public release, untouched.
   - Update it after any Beem-Net change:
     ```sh
     cd ~ && rm -rf beem-net-debug-sync && git clone -q -b beem-net-debug https://github.com/waliworld/apps-archive beem-net-debug-sync && sh beem-net-debug-sync/debug/sync.sh && rm -rf beem-net-debug-sync
