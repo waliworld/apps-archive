@@ -76,7 +76,9 @@ MGU Styles and BeeM-Flash themselves stay closed.
   branch, so customers would get video while driving.
   - Install: remove Beem-Net, add the Store source `waliworld/apps-archive`, **Branch** `beem-net-debug` (the car needs
     the GitHub login for a private repository), keep the HTTPS source
-    `https://raw.githubusercontent.com/waliworld/Beem-Net/main/runtime.json`, then install **Beem-Net DEBUG**.
+    `https://raw.githubusercontent.com/waliworld/Beem-Net/main/runtime.json`, then install **Beem-Net DEBUG** and **restart the head unit** (hold the volume / power knob about 30 s). The
+    Beem-Net service answers only the app user ID it found when it started, and each install gets a new one: without a
+    restart the app says "The browser service took too long to answer". The same applies when going back.
   - Update it after any Beem-Net change:
     ```sh
     cd ~ && rm -rf beem-net-debug-sync && git clone -q -b beem-net-debug https://github.com/waliworld/apps-archive beem-net-debug-sync && sh beem-net-debug-sync/debug/sync.sh && rm -rf beem-net-debug-sync
