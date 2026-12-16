@@ -1,0 +1,58 @@
+# Beem-Net DEBUG (no park lock) - builds the DEBUG app and publishes this PRIVATE repository's release "catalog",
+# so the MGU Store installs it from one source (waliworld/apps-archive, Releases) with Beem-Net's own service, engine
+# and protected playback, as Beem-Net installs today. It runs only here (waliworld/apps-archive, branch
+# beem-net-debug). Never put this in waliworld/Beem-Net. Copied into place by debug/patch.js on every sync.
+name: Beem-Net DEBUG catalog (private)
+on:
+  push:
+    branches: [beem-net-debug]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: debug-catalog
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.repository == 'waliworld/apps-archive' && github.ref == 'refs/heads/beem-net-debug'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The public app kit, at the commit tools/build_store.py pins
+        run: |
+          commit=$(python3 -c "import re;print(re.search(r\"KIT_COMMIT = '([0-9a-f]{40})'\", open('tools/build_store.py').read()).group(1))")
+          git init -q "$RUNNER_TEMP/kit"
+          git -C "$RUNNER_TEMP/kit" fetch -q --depth 1 https://github.com/cauliflowermossgrape/idrive7-apps.git "$commit"
+          git -C "$RUNNER_TEMP/kit" checkout -q FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/kit" rev-parse HEAD)" = "$commit"
+      - name: Build Beem-Net DEBUG
+        run: |
+          grep -q "const DEBUG_NO_PARK_LOCK=true;" apps/mgu_browser/chromium_frontend.js
+          V=$(python3 -c "import json;print(json.load(open('apps/mgu_browser/app.json'))['version'])")
+          echo "V=$V" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/out"
+          MGU_KIT_DIR="$RUNNER_TEMP/kit" MGU_OUT="$RUNNER_TEMP/out" python3 tools/build_store.py --app mgu_browser \
+            --version "$V" --source apps/mgu_browser --release-package
+          cp apps/mgu_browser/icon.png "$RUNNER_TEMP/out/beem_net.png"
+          ls -l "$RUNNER_TEMP/out"
+      - name: Publish this repository's release "catalog"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          if ! gh release view catalog --repo "$R" >/dev/null 2>&1; then
+            gh release create catalog --repo "$R" --target "$GITHUB_SHA" --latest=false --title "Beem-Net DEBUG (no park lock, private)" \
+              --notes "Beem-Net DEBUG: no park or speed lock, for building and testing only. Not for driving. Built from branch beem-net-debug; never published anywhere public."
+          fi
+          gh release view catalog --repo "$R" --json assets -q '.assets[].name' | while read -r a; do [ -n "$a" ] && gh release delete-asset catalog "$a" --repo "$R" -y; done
+          gh release upload catalog --repo "$R" "$RUNNER_TEMP/out/mgu_browser@$V.tgz" "$RUNNER_TEMP/out/beem_net.png"
+          id=$(gh api "repos/$R/releases/tags/catalog" --jq ".assets[] | select(.name==\"mgu_browser@$V.tgz\") | .id")
+          test -n "$id"
+          node debug/make-catalog.js "$RUNNER_TEMP/out/mgu_browser@$V.tgz" "https://api.github.com/repos/$R/releases/assets/$id" \
+            "$RUNNER_TEMP/out/beem_net.png" "$RUNNER_TEMP/out/catalog.json"
+          gh release upload catalog --repo "$R" "$RUNNER_TEMP/out/catalog.json" --clobber
+          gh release view catalog --repo "$R" --json assets -q '.assets[] | "\(.name) \(.size)"'

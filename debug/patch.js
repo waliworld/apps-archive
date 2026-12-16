@@ -27,7 +27,11 @@ const repo = fs.readFileSync('mgu-repo.json', 'utf8'), d = repo.match(/"descript
 if (!d) die('mgu-repo.json: no description');
 fs.writeFileSync('mgu-repo.json', repo.replace(d[0], '"description": "DEBUG BUILD - no park or speed lock, for testing only. Not for driving. Also add https://raw.githubusercontent.com/waliworld/Beem-Net/main/runtime.json"'));
 try { fs.unlinkSync('.github/workflows/release.yml'); } catch (e) { /* none */ }
+// the DEBUG build's own workflow: builds it and publishes this private repository's release "catalog" (one Store source)
+fs.mkdirSync('.github/workflows', { recursive: true });
+fs.copyFileSync('debug/debug-catalog.yml', '.github/workflows/debug-catalog.yml');
 const out = fs.readFileSync(F, 'utf8');
 if (!/const DEBUG_NO_PARK_LOCK=true;/.test(out) || !/emulator\|\|DEBUG_NO_PARK_LOCK\?/.test(out)) die('the lock change did not apply');
 if (fs.existsSync('.github/workflows') && fs.readdirSync('.github/workflows').some((f) => /release/i.test(f))) die('a release workflow is still there');
+if (!fs.existsSync('.github/workflows/debug-catalog.yml')) die('the debug catalog workflow is missing');
 console.log('debug build ready: park lock off, named Beem-Net DEBUG, no release workflow');

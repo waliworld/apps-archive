@@ -14,17 +14,22 @@ and at any speed.
 
 ## Install on the head unit
 
-1. Remove the normal Beem-Net first (same app id `mgu_browser`, same version 1.2.33).
-2. Store -> Settings -> Add source: `waliworld/apps-archive`, **Branch** -> `beem-net-debug`. The repository is private,
-   so the Store needs the GitHub login on the car.
-3. Also add the HTTPS source (service, engine and protected playback, unchanged):
-   `https://raw.githubusercontent.com/waliworld/Beem-Net/main/runtime.json`
-4. Install **Beem-Net DEBUG**.
-5. **Restart the head unit** (hold the volume / power knob about 30 s). The Beem-Net service answers only the app
-   registered when it started, and every install gets a new app user ID: without a restart the app shows "The browser
+One source installs everything, as Beem-Net does today: the DEBUG app (built here) and Beem-Net's own service, engine
+and protected playback (from Beem-Net's public release, untouched). This repository's GitHub Actions workflow
+(`.github/workflows/debug-catalog.yml`, copied from `debug/` on every sync) builds it on every push to this branch and
+publishes this private repository's release `catalog`.
+
+1. In the Store, remove **Beem-Net** (the app). Remove any earlier `apps-archive` **Branch** source, and the
+   `runtime.json` HTTPS source if you added one: they are not needed any more.
+2. Store -> Settings -> Add source: `waliworld/apps-archive`, **Releases**. The repository is private, so the Store
+   needs the GitHub login on the car.
+3. Install **Beem-Net DEBUG**. The Store installs the service, engine and protected playback with it if they are not
+   there already.
+4. **Restart the head unit** (hold the volume / power knob about 30 s). The Beem-Net service answers only the app
+   user ID it found when it started, and every install gets a new one: without a restart the app shows "The browser
    service took too long to answer". Do the same after going back to the normal Beem-Net.
 
-To go back: remove Beem-Net DEBUG and this source, then install Beem-Net from its normal source.
+To go back: remove Beem-Net DEBUG and the apps-archive source, install Beem-Net from its normal source, restart.
 
 ## Keeping it up to date with Beem-Net
 
