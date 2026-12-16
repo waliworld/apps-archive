@@ -22,3 +22,18 @@ and at any speed.
 4. Install **Beem-Net DEBUG**.
 
 To go back: remove Beem-Net DEBUG and this source, then install Beem-Net from its normal source.
+
+## Keeping it up to date with Beem-Net
+
+Every update goes into public Beem-Net first (with its locks, as customers get it). To bring the DEBUG build up to the
+same code, run in Git Bash, from anywhere:
+
+```sh
+cd ~ && rm -rf beem-net-debug-sync && git clone -q -b beem-net-debug https://github.com/waliworld/apps-archive beem-net-debug-sync && sh beem-net-debug-sync/debug/sync.sh && rm -rf beem-net-debug-sync
+```
+
+It takes Beem-Net's `main`, re-applies the debug changes with `debug/patch.js` (lock off, named DEBUG, no release
+workflow) and pushes the result here as a new commit. To match a particular Beem-Net version instead of `main`, put
+its commit after `sync.sh` (e.g. `sh .../debug/sync.sh 66d1ad7`). If Beem-Net changed the lock's code so that the
+debug change no longer fits, it stops with an error and changes nothing: `debug/patch.js` then needs updating.
+Then, in the Store on the car: refresh the apps-archive source and update Beem-Net DEBUG.
