@@ -106,13 +106,24 @@ function checkTargets(){
         }
     }
 }
+const otherApp=new Panic('other-app');
+async function flag(on){
+    assert(otherApp.set(on));
+    for(let i=0;i<40&&panic.on!==on;i++)await new Promise(resolve=>setTimeout(resolve,10));
+    assert.strictEqual(panic.on,on);
+}
+async function checkStopAll(){
+    assert(!panic.timer,'Stop all uses filesystem events during an active session');
+    await flag(true);await flag(false);
+    assert.deepEqual(observed.splice(0),[true,false]);
+}
 const press=async key=>{const t=frame.targets.find(t=>t.key===key);assert(t,'Missing target '+key);await t.run();tick();checkTargets();};
 (async()=>{try{
     await ready;browser.emit('ready',{minimize:true});await new Promise(r=>setImmediate(r));tick();assert(frame.targets.some(t=>t.key==='home'));assert(!frame.targets.some(t=>t.key==='address'));
     const firstTab=browser.tabs[0];
     await press('minimize');
     assert(closed&&browser.minimized&&browser.child,'Minimize keeps the active page');
-    assert(panic.timer,'Stop all remains live while minimized');
+    await checkStopAll();
     closed=false;visibilityChanged();tick();
     assert(!browser.minimized&&browser.child&&firstTab===browser.tabs[0],'Reopening keeps the same browser tab');
     assert.strictEqual(browser.tablet,true);assert.equal(browser.startSize.width,960);assert.equal(browser.startSize.zoom,100);
@@ -140,7 +151,11 @@ const press=async key=>{const t=frame.targets.find(t=>t.key===key);assert(t,'Mis
         await press('map-back');assert.equal(display.focusKey,'tgt:home-maps');
         display.gpuStats={fps:52,avgUs:4400,maxUs:9500};
         await press('home-media');
-        assert(frame.textCalls.some(t=>t.label.includes('52 fps')));
+        assert(frame.textCalls.some(t=>/Center UI at open|Menü beim Öffnen/.test(t.label)&&t.label.includes('52 fps')));
+        clusterVideo.sentRate=()=>29;tick();
+        assert(frame.textCalls.some(t=>/Sent to cluster|Zum Kombi gesendet/.test(t.label)&&t.label.includes('29 fps')));
+        assert(!frame.textCalls.some(t=>t.label.includes('52 fps')));
+        delete clusterVideo.sentRate;tick();
         assert.equal(frame.targets.some(t=>t.key==='audio-file-test'),browser.dynamic,'The packaged file test is available only on iDrive 8');
         const yes=browser.locale.toLowerCase().startsWith('de')?'Ja':'Yes';
         assert(frame.textCalls.some(t=>t.label==='H.264: '+yes+'   VP9: '+yes),'Codec support follows the active language');
@@ -212,7 +227,7 @@ const press=async key=>{const t=frame.targets.find(t=>t.key===key);assert(t,'Mis
     assert.equal(browser.lastSource,'test-1','Another tab cannot redirect cluster capture');
     await press('minimize');
     assert(closed&&browser.child&&browser.clusterOnly==='test-1','Minimize keeps established cluster playback');
-    assert(panic.timer,'Stop all remains live for cluster playback');
+    await checkStopAll();
     assert(clusterVideo.options.allowed());
     closed=false;visibilityChanged();tick();
     assert(!browser.clusterOnly&&browser.child,'Reopening uses the same running browser');
@@ -449,12 +464,13 @@ const press=async key=>{const t=frame.targets.find(t=>t.key===key);assert(t,'Mis
     assert.deepEqual(vehicleConnections.map(c=>c.mainConnectionID),[92]);
     assert(closed&&browser.exitRequested,'Exit closes MAIN and requests immediate service shutdown');assert.equal(browser.child,null,'Close must stop Chromium');
     assert(!panic.timer,'Exit ends the shared Stop all file poll');
-    const otherApp=new Panic('other-app');
     assert(otherApp.set(true));
+    await new Promise(resolve=>setTimeout(resolve,50));
+    assert(!panic.on,'An exited app must not process Stop all changes');
     closed=false;visibilityChanged();browser.emit('ready',{minimize:true});
-    assert(panic.timer&&panic.on,'Reopen immediately checks for changes during exit');
+    assert(!panic.timer&&panic.on,'Reopen immediately checks for changes during exit');
     assert.deepEqual(observed,[true]);
-    assert(otherApp.set(false));panic.poll();
+    await flag(false);
     assert.deepEqual(observed,[true,false],'A reopen must not duplicate listeners');
     browser.child=true;browser.tabs=[{active:true,id:'test-1',url:watch,title:'Video'}];
     browser.emit('tabs',browser.tabs);browser.emit('navigation',watch);
@@ -472,4 +488,4 @@ const press=async key=>{const t=frame.targets.find(t=>t.key===key);assert(t,'Mis
     await require(root+'/browser_shutdown').run(()=>{exited=true;assert(browser.calls.filter(c=>c==='stop').length>stops,'MainApp shutdown must stop Browser before exiting');});
     assert(exited,'Bounded cleanup must complete the requested MainApp exit');
     console.log('SDK UI: tabs, URL keyboard, masked hotspot settings, audio takeover with observed HMI focus, fullscreen controls, target bounds and app close passed');
-}finally{timers.forEach(clearInterval);panic.close();fs.rmSync(process.env.MGU_PANIC_DIR,{recursive:true,force:true});}})().catch(e=>{console.error(e.stack);process.exitCode=1;});
+}finally{timers.forEach(clearInterval);ctx.watchStopAll(false);fs.rmSync(process.env.MGU_PANIC_DIR,{recursive:true,force:true});}})().catch(e=>{console.error(e.stack);process.exitCode=1;});
