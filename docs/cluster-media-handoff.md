@@ -7,7 +7,7 @@ With a compatible MGU Maps installation, follow these steps while stopped in Par
 1. In MGU Maps, enable **Phone map**, set the size and position, and wait for the map to appear. Leave the style's map window open if using MGU Styles.
 2. Select **Beem-Net Video** in Maps. This releases the control connection. The map remains visible until Beem-Net has a picture.
 3. Open an unprotected YouTube watch video in Beem-Net and tap **Play on cluster** beside the tabs or in fullscreen. This uses the Maps layout by default and respects a manually selected placement.
-4. Wait for the picture on the cluster. You can then exit fullscreen, open another tab, switch apps or close the Beem-Net window. Home, typing a new address and moving through browser history from the playing tab open another tab. Keep the original tab open. Following a link that replaces the video in that tab ends the feed.
+4. Wait for the picture on the cluster. You can then exit fullscreen, open another tab, switch apps or select **− Minimize**. Home, typing a new address and moving through browser history from the playing tab open another tab. Keep the original tab open. Following a link that replaces the video in that tab ends the feed.
 5. Reopen Beem-Net and select **Back to maps** to release the cluster. In fullscreen, tap the video to reveal the button. Close the browser after that to end the session.
 
 ### Quick sizing
@@ -25,7 +25,9 @@ restarts playback or releases the map hold.
 
 ### Background playback
 
-Only a video already playing on the cluster can continue with the window closed. Beem-Net keeps the original browser process, video tab, active audio connection and Park signal subscriptions. It releases center controls and disconnects the phone remote. The background connection accepts frame requests for the selected tab and shutdown only. A new video, a replaced player, protected media or a different tab cannot supply substitute pixels.
+Select **− Minimize** to hide the window. Only a video already playing on the cluster can continue sending frames while hidden. Beem-Net keeps the original browser process, video tab, active audio connection and Park signal subscriptions. It releases center controls and disconnects the phone remote. The background connection accepts frame requests for the selected tab, audio status and release, and shutdown. A new video, a replaced player, protected media or a different tab cannot supply substitute pixels.
+
+Reopen Beem-Net and select **× Exit** to end playback and return the cluster to Maps in one step.
 
 Background playback requires confirmed Park and fresh vehicle signals. An admin test ends on hiding the window. If playback stops or the original source stops supplying pictures for two seconds in the background, the browser connection closes. A system shutdown or termination of the app also ends playback.
 
@@ -35,7 +37,11 @@ Run `MGU_CLUSTER_BACKGROUND_SECONDS=375 node test/cluster_video_benchmark.js` to
 
 Beem-Net waits for the next decoded picture during brief seeks and buffering, within the renderer’s 500 ms limit. A pause, a protected video or loss of Park still stops the feed. A longer interruption releases the map window until the video resumes.
 
-If the player stalls for four seconds at a gap shorter than half a second, Beem-Net can advance into the next buffered range when the video is seekable and unprotected. If the player reports an error or stops advancing for 12 seconds, use **Retry video** on YouTube. It requests the last known playback second for that video. The site decides whether to honor it. Other sites offer **Reload page**. If the page leaves fullscreen during recovery, tap **Play on cluster** again.
+When Chromium reports that playback is waiting at a gap, Beem-Net can advance up to 250 ms into the next segment if at least half a second of playable data is already buffered. After a four-second stall it can try a larger step of up to 500 ms. Both checks share a 30-second cooldown and apply to visible, seekable, unprotected videos of finite duration. They leave ordinary network buffering to the player.
+
+If the player reports an error or stops advancing for 12 seconds, use **Retry video** on YouTube. It requests the last known playback second for that video. The site decides whether to honor it. Other sites offer **Reload page**. If the page leaves fullscreen during recovery, tap **Play on cluster** again.
+
+Run `node test/cluster_video_benchmark.js` with Chromium and FFmpeg installed to test a 180 ms gap between H.264 segments. The test checks that playback crosses the gap without giving up the Maps window. For troubleshooting, setting `MGU_BROWSER_DIAGNOSTICS=1` on the backend enables startup page samples and render performance files. Normal launches skip these writes.
 
 Run `MGU_CLUSTER_SOAK_SECONDS=375 node test/cluster_video_benchmark.js` to check continuous output through repeated video loops on a simulated iDrive 7 display. The test samples both displays every five seconds and fails on an unexpected map release.
 
